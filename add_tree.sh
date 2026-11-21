@@ -54,4 +54,5 @@ do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_REPRODUCIBLE_DEBUG_INFO' 'y'
 do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_DOWNLOAD_FOLDER' "\"$PWD/artifacts/dl\""
 do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_CCACHE' 'y'
 do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_CCACHE_DIR' "\"$PWD/artifacts/ccache\""
+do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_BUILD_LOG' 'y'
 
