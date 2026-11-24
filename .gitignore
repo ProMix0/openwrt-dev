@@ -4,3 +4,6 @@ openwrt/
 # Worktrees
 worktrees/*/
 
+# Reference SDKs
+reference/
+
