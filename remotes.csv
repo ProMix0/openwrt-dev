@@ -10,3 +10,4 @@ openwrt,git@github.com:openwrt/openwrt.git,OpenWRT (for rebases)
 ggbruno,git@github.com:ggbruno/openwrt.git,Something Lexra-related (and my RR-10 btw)
 rtd1619,git@github.com:bywayboy/rtd1619.git,Realtek RTD SoCs related
 another_rtd,git@github.com:phinexhung/openwrt.git,Another RTD SoCs
+ali_lost,git@github.com:AliLostInTheDark/openwrt.git,Not bad rtw89 adaptation?
