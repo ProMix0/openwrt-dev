@@ -17,6 +17,7 @@ fi
 
 if [[ ! -e "$WORKTREE_PATH/$1" ]]; then
 	git --git-dir "$OPENWRT_BARE_GIT" worktree add --detach "$WORKTREE_PATH/$1"
+	git -C "$WORKTREE_PATH/$1" pull -q origin master
 fi
 
 do_config() {
