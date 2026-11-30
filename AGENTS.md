@@ -41,6 +41,7 @@ LLM-assisted OpenWrt/Linux development workspace. Real source lives in per-featu
 
 ## Conventions that differ from defaults
 
+- Comments say why, not what — drop any comment that restates the code and reword wordy ones, but only in code you write or change; leave untouched comments alone, comment churn bloats patch diffs.
 - Bare `openwrt/` holds no working tree — never edit source there; real files are in worktrees.
 - Plain `git` at the workspace root targets this repo, not OpenWrt. Bare clone: `git --git-dir openwrt`; a worktree: `git -C worktrees/<name>`.
 - Worktree and `reference/` content is gitignored here — root `git status` never shows it; check with `git -C worktrees/<name> status`.
