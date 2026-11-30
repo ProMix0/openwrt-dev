@@ -56,3 +56,10 @@ do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_CCACHE' 'y'
 do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_CCACHE_DIR' "\"$PWD/artifacts/ccache\""
 do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_BUILD_LOG' 'y'
 
+# My default packages
+do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_PACKAGE_ethtool' 'n'
+do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_PACKAGE_ethtool-full' 'y'
+do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_PACKAGE_libbpf' 'y'
+do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_PACKAGE_libelf' 'y'
+do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_PACKAGE_ip-full' 'y'
+
