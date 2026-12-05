@@ -1,5 +1,5 @@
 <!-- bmad:context -->
-<!-- Verified 2026-12-05 against 90201b7 (workspace HEAD). Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
+<!-- Verified 2026-12-05 against 47f1955e (workspace HEAD). Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
 
 ## openwrt-dev
 
@@ -13,6 +13,7 @@ LLM-assisted OpenWrt/Linux development workspace. Real source lives in per-featu
 - Never modify root content (`*.sh`, `remotes.csv`, `.gitignore`, `_bmad/`, `.agents/`, `.opencode/`, `AGENTS.md` itself) unless the human asks.
 - Never hardcode machine-, count-, or version-specific values (core counts, tool versions, exact boards/targets) — use dynamic or relative forms or leave the fact to the verifying command; hardcoded numbers go stale.
 - Never deviate from the user's instructions silently — if your findings suggest a different path, stop and ask first; the human can clarify the project context faster than any research.
+- Build only via `./build.sh <worktree> [targets]` — no plain `make` in a worktree.
 
 ## Where things are
 
@@ -29,10 +30,10 @@ LLM-assisted OpenWrt/Linux development workspace. Real source lives in per-featu
 
 ## Running and verifying
 
-- Worktree git/build ops: `cd worktrees/<name>`, then plain `git` and `make -j$(nproc)` (parallel; plain `make` is single-threaded and slow).
+- Worktree git ops: `git -C worktrees/<name> ...`. Build via `./build.sh <name> [targets]`, not plain `make`.
 - Bare-clone ops from root: `git --git-dir openwrt <cmd>` (e.g. `git --git-dir openwrt worktree list`).
 - Building in worktrees is normal agent activity; images land in `worktrees/<name>/bin/targets/`.
-- Default validation is a full `make` for the Eltex RG-5520G (Realtek MIPS) board — don't switch the target board/subtarget/profile unless the user says otherwise.
+- Default validation is a full build for the Eltex RG-5520G (Realtek MIPS) board — don't switch the target board/subtarget/profile unless the user says otherwise.
 - `add_tree.sh` pulls upstream `master` (fresh trees don't start from local `main`) and seeds `.config`, including the pointers to the shared caches in `artifacts/` — never drop those; read the script for its current seed set instead of relying on memory.
 
 ## Reviewing changes
