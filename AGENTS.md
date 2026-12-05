@@ -1,5 +1,5 @@
 <!-- bmad:context -->
-<!-- Verified 2026-11-30 against 82f2ee9 (workspace HEAD). Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
+<!-- Verified 2026-12-05 against 90201b7 (workspace HEAD). Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
 
 ## openwrt-dev
 
@@ -11,6 +11,7 @@ LLM-assisted OpenWrt/Linux development workspace. Real source lives in per-featu
 - PRs and pushes are out of agent scope — never open or comment on PRs, never `git push`; hand the change summary to the human for submission.
 - `init.sh` and `sync.sh` are human-run only — never execute them. (`sync.sh` fetches every remote in `remotes.csv`, then pushes all branches to the ProMix0/openwrt `repo` fork.)
 - Never modify root content (`*.sh`, `remotes.csv`, `.gitignore`, `_bmad/`, `.agents/`, `.opencode/`, `AGENTS.md` itself) unless the human asks.
+- Never deviate from the user's instructions silently — if your findings suggest a different path, stop and ask first; the human can clarify the project context faster than any research.
 
 ## Where things are
 
