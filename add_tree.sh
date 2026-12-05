@@ -64,3 +64,6 @@ do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_PACKAGE_libbpf' 'y'
 do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_PACKAGE_libelf' 'y'
 do_config "$WORKTREE_PATH/$1/.config" 'CONFIG_PACKAGE_ip-full' 'y'
 
+# Expand config
+cd "$WORKTREE_PATH/$1" && make defconfig
+
