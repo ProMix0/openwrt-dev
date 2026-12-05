@@ -11,6 +11,7 @@ LLM-assisted OpenWrt/Linux development workspace. Real source lives in per-featu
 - PRs and pushes are out of agent scope — never open or comment on PRs, never `git push`; hand the change summary to the human for submission.
 - `init.sh` and `sync.sh` are human-run only — never execute them. (`sync.sh` fetches every remote in `remotes.csv`, then pushes all branches to the ProMix0/openwrt `repo` fork.)
 - Never modify root content (`*.sh`, `remotes.csv`, `.gitignore`, `_bmad/`, `.agents/`, `.opencode/`, `AGENTS.md` itself) unless the human asks.
+- Never hardcode machine-, count-, or version-specific values (core counts, tool versions, exact boards/targets) — use dynamic or relative forms or leave the fact to the verifying command; hardcoded numbers go stale.
 - Never deviate from the user's instructions silently — if your findings suggest a different path, stop and ask first; the human can clarify the project context faster than any research.
 
 ## Where things are
@@ -28,7 +29,7 @@ LLM-assisted OpenWrt/Linux development workspace. Real source lives in per-featu
 
 ## Running and verifying
 
-- Worktree git/build ops: `cd worktrees/<name>`, then plain `git` and `make`.
+- Worktree git/build ops: `cd worktrees/<name>`, then plain `git` and `make -j$(nproc)` (parallel; plain `make` is single-threaded and slow).
 - Bare-clone ops from root: `git --git-dir openwrt <cmd>` (e.g. `git --git-dir openwrt worktree list`).
 - Building in worktrees is normal agent activity; images land in `worktrees/<name>/bin/targets/`.
 - Default validation is a full `make` for the Eltex RG-5520G (Realtek MIPS) board — don't switch the target board/subtarget/profile unless the user says otherwise.
