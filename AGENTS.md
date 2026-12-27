@@ -13,6 +13,7 @@ LLM-assisted OpenWrt/Linux development workspace. Real source lives in per-featu
 - Never modify root content (`*.sh`, `remotes.csv`, `.gitignore`, `_bmad/`, `.agents/`, `.opencode/`, `AGENTS.md` itself) unless the human asks.
 - Never hardcode machine-, count-, or version-specific values (core counts, tool versions, exact boards/targets) — use dynamic or relative forms or leave the fact to the verifying command; hardcoded numbers go stale.
 - Never deviate from the user's instructions silently — if your findings suggest a different path, stop and ask first; the human can clarify the project context faster than any research.
+- Agent must not take correcting messages from human as approvals.
 - Build only via `./build.sh <worktree> [targets]` — no plain `make` in a worktree.
 
 ## Where things are
